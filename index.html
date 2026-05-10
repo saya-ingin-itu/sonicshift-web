@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SonicShift — Slowed + Sped Up Music Editor</title>
+<meta name="description" content="SonicShift is a music editor for slowed + reverb edits, sped up versions, key changes, and tempo control. Pitch and speed are independent. For TikTok / Reels creators, musicians, and language learners.">
+<meta property="og:title" content="SonicShift — Slowed + Sped Up Music Editor">
+<meta property="og:description" content="Slowed + reverb edits, sped up versions, key changes, tempo control. For creators and practice.">
+<meta property="og:image" content="https://saya-ingin-itu.github.io/sonicshift-web/icon.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+  html, body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Hiragino Sans", "Yu Gothic", "Segoe UI", sans-serif;
+    background: #fef3e2;
+    color: #1c0a00;
+    line-height: 1.6;
+  }
+  .container { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+  /* Hero */
+  .hero {
+    padding: 72px 24px 56px;
+    text-align: center;
+  }
+  .hero-icon {
+    width: 128px; height: 128px;
+    border-radius: 28px;
+    box-shadow: 0 12px 36px rgba(180, 83, 9, 0.18);
+    margin-bottom: 28px;
+  }
+  .hero-title {
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    margin-bottom: 12px;
+  }
+  .hero-tagline {
+    font-size: 22px;
+    font-weight: 600;
+    color: #92400e;
+    margin-bottom: 8px;
+  }
+  .hero-tagline-sub {
+    font-size: 16px;
+    color: #8b6b4a;
+    margin-bottom: 32px;
+  }
+
+  /* Store badges */
+  .store-badges {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .store-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 22px;
+    background: #1c0a00;
+    color: #fef3e2;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: transform 0.15s ease;
+  }
+  .store-badge:hover { transform: translateY(-2px); }
+  .store-badge svg { width: 22px; height: 22px; }
+  .store-badge .label-small { font-size: 10px; font-weight: 500; opacity: 0.7; display: block; line-height: 1; }
+  .store-badge .label-big { font-size: 16px; line-height: 1.1; }
+  .store-note {
+    font-size: 12px;
+    color: #a08060;
+    margin-top: 4px;
+  }
+
+  /* Section */
+  .section {
+    padding: 56px 0;
+    border-top: 1px solid rgba(180, 83, 9, 0.15);
+  }
+  .section h2 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 24px;
+    color: #1c0a00;
+  }
+  .section h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 24px 0 8px;
+    color: #451a03;
+  }
+  .section p { margin-bottom: 16px; color: #451a03; }
+
+  /* Features grid */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin-top: 24px;
+  }
+  .feature-card {
+    padding: 22px;
+    background: #fff8f0;
+    border: 1px solid #e8d5bc;
+    border-radius: 16px;
+  }
+  .feature-card h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    color: #1c0a00;
+  }
+  .feature-card p {
+    font-size: 14px;
+    color: #5b3a1f;
+    margin: 0;
+  }
+
+  /* Use cases */
+  .usecases {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0;
+  }
+  .usecases li {
+    padding: 12px 0;
+    border-bottom: 1px solid #efe0c8;
+    font-size: 15px;
+    color: #451a03;
+  }
+  .usecases li:last-child { border-bottom: none; }
+  .usecases li strong { color: #1c0a00; }
+
+  /* English block */
+  .en-block {
+    background: #fff8f0;
+    border-radius: 16px;
+    padding: 28px;
+    margin-top: 16px;
+  }
+  .en-block h3 { margin-top: 0; }
+  .en-block p { font-size: 15px; }
+
+  /* Footer */
+  .footer {
+    padding: 40px 24px 56px;
+    text-align: center;
+    border-top: 1px solid rgba(180, 83, 9, 0.15);
+    margin-top: 24px;
+  }
+  .footer-links {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .footer-links a {
+    color: #92400e;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 15px;
+  }
+  .footer-links a:hover { text-decoration: underline; }
+  .footer-meta {
+    font-size: 13px;
+    color: #8b6b4a;
+  }
+  .footer-meta a { color: #92400e; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 48px 16px 36px; }
+    .hero-title { font-size: 36px; }
+    .hero-tagline { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="hero-icon" src="icon.png" alt="SonicShift app icon">
+  <h1 class="hero-title">SonicShift</h1>
+  <p class="hero-tagline">Slowed + Sped Up Music Editor</p>
+  <p class="hero-tagline-sub">スロリバ・倍速・キー変更が、秒で作れる音楽エディタ</p>
+
+  <div class="store-badges">
+    <!-- TODO: replace href with https://apps.apple.com/app/idXXXXXXXXXX once App Store numeric ID is known -->
+    <a class="store-badge" href="https://www.apple.com/jp/search/SonicShift?src=globalnav" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+      <span><span class="label-small">Download on the</span><span class="label-big">App Store</span></span>
+    </a>
+    <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.noah4.sonicshift" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.748 1.591a1 1 0 010 1.8l-2.748 1.591-2.532-2.491 2.532-2.491zM5.864 2.658L16.802 8.99 14.5 11.293 5.864 2.658z"/></svg>
+      <span><span class="label-small">GET IT ON</span><span class="label-big">Google Play</span></span>
+    </a>
+  </div>
+  <p class="store-note">Free with optional Pro subscription ($1.99/mo)</p>
+</header>
+
+<main class="container">
+
+  <section class="section">
+    <h2>SonicShift とは</h2>
+    <p>
+      SonicShift は <strong>ピッチ (キー) と速度 (テンポ) を独立して操作できる</strong> 音楽プレイヤー兼エディタです。
+      端末内のオーディオファイルや URL から音源を取り込み、TikTok / Reels で流行りの「スローリバーブ (slowed + reverb)」や「倍速 (sped up)」の編集が秒で作れます。
+      楽器の練習・カラオケ・耳コピ・語学リスニングにも対応した万能ツールです。
+    </p>
+
+    <h3>こんな編集ができる</h3>
+    <ul class="usecases">
+      <li><strong>スロリバ作成</strong> — TikTok / Reels / Shorts 向けにテンポを落として温かみのあるリバーブを重ねる</li>
+      <li><strong>倍速版作成</strong> — sped up 系コンテンツを秒で生成</li>
+      <li><strong>キー変更</strong> — 自分の声に合うキーまでカラオケ音源を移調</li>
+      <li><strong>耳コピ用スロー再生</strong> — 速度を落としてもキーは保持できるので楽器コピーに最適</li>
+      <li><strong>語学リスニング</strong> — Podcast や英会話素材をゆっくり、聞き取りやすいキーで</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>主な機能</h2>
+    <div class="features">
+      <div class="feature-card">
+        <h3>独立したピッチ &amp; 速度コントロール</h3>
+        <p>ピッチ −12 〜 +12 半音 (0.1 単位)、速度 0.5x 〜 2.0x。XY パッドで同時操作も可能。</p>
+      </div>
+      <div class="feature-card">
+        <h3>音源の入り口が複数</h3>
+        <p>端末内ファイル (MP3 / WAV / M4A / FLAC / OGG)、URL 直接取り込み、Podcast 購読 (RSS)。</p>
+      </div>
+      <div class="feature-card">
+        <h3>プリセット &amp; エクスポート (Pro)</h3>
+        <p>カスタムプリセットを保存して再利用、編集後の音源を WAV で書き出し可能。</p>
+      </div>
+      <div class="feature-card">
+        <h3>広告非表示 (Pro)</h3>
+        <p>$1.99 / 月のサブスクリプションで広告完全非表示、長時間の練習や編集に集中。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 id="english">About SonicShift (English)</h2>
+    <div class="en-block">
+      <p>
+        <strong>SonicShift</strong> is a mobile music editor that lets you change pitch and speed
+        <em>independently</em>. Slow a track down without dropping the key. Pitch up without
+        speeding up. Make slowed + reverb edits, sped up versions, or transposed karaoke
+        in seconds.
+      </p>
+      <h3>Who it is for</h3>
+      <p>
+        TikTok / Reels creators making slowed + reverb or sped up edits, vocalists who need
+        karaoke in their key, instrumentalists transcribing songs, and language learners
+        who want clearer, slower listening practice.
+      </p>
+      <h3>Audio sources</h3>
+      <p>
+        Local files (MP3 / WAV / M4A / FLAC / OGG), direct URL import, and podcast RSS
+        subscriptions. Imported audio is cached only on your device.
+      </p>
+      <h3>Pricing</h3>
+      <p>
+        Free to download and use. An optional Pro subscription unlocks custom presets,
+        WAV export, and an ad-free experience for $1.99 USD per month (auto-renewing).
+      </p>
+      <h3>Privacy</h3>
+      <p>
+        SonicShift does not collect personal information beyond what is required for
+        crash reporting and aggregated analytics. Imported audio never leaves your device.
+        See our <a href="https://zundavoice.yaaaa.net/privacy/">Privacy Policy</a> and
+        <a href="terms/">Terms of Use</a> for details.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>サポート &amp; お問い合わせ</h2>
+    <p>
+      不具合報告・機能要望・ビジネスのお問い合わせはメールでご連絡ください。<br>
+      <a href="mailto:noah40507000@gmail.com" style="color:#92400e;font-weight:700;">noah40507000@gmail.com</a>
+    </p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-links">
+    <a href="https://zundavoice.yaaaa.net/privacy/">プライバシーポリシー / Privacy Policy</a>
+    <a href="terms/">利用規約 / Terms of Use</a>
+    <a href="mailto:noah40507000@gmail.com">Contact</a>
+  </div>
+  <p class="footer-meta">
+    &copy; 2026 SonicShift. App by noah4.<br>
+    Bundle ID: <code>com.noah4.sonicshift</code>
+  </p>
+</footer>
+
+</body>
+</html>
